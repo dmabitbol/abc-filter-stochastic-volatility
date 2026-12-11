@@ -24,6 +24,7 @@ abc-filter-stochastic-volatility/
 │   ├── 02_abc_filter_validation.ipynb         # Validation of ABC filter on latent volatility recovery
 │   ├── 03_bootstrap_pf_mle.ipynb              # Bootstrap Particle Filter + MLE estimation
 │   ├── 04_pmmh.ipynb                          # Bayesian estimation via PMMH (Particle Marginal Metropolis-Hastings)
+│   ├── 05_method_comparison.ipynb             # Direct comparison of ABC-MLE, Bootstrap PF MLE, and PMMH
 │   └── paper_model.ipynb                      # Reproduction of paper experiments (using `particles`)
 ├── tests/
 │   └── test_estimate_parameters.py            # Unit tests for parameter estimation
@@ -138,5 +139,8 @@ The `notebooks/` directory walks through model validation, ABC filtering, altern
 4. **[`04_pmmh.ipynb`](notebooks/04_pmmh.ipynb)** — *Particle Marginal Metropolis-Hastings (PMMH)*  
    Implements Bayesian parameter estimation for the same simulated TGA-SV dataset using unbiased systematic-resampling particle filter likelihoods. Covers particle-count selection, pilot-chain proposal tuning, multi-chain runs from dispersed starts, convergence diagnostics (trace plots, split $\hat{R}$, ESS), posterior distributions, and a direct comparison against MLE.
 
-5. **[`paper_model.ipynb`](notebooks/paper_model.ipynb)** — *Paper Reproduction (`particles`)*  
+5. **[`05_method_comparison.ipynb`](notebooks/05_method_comparison.ipynb)** — *Method Comparison (ABC-MLE vs. Bootstrap PF MLE vs. PMMH)*  
+   Compares all three methods on the same simulated ($T=500$) and S&P 500 ($T=2519$) datasets: likelihood smoothness & variance vs. $N$, 10-run Monte Carlo variability against PMMH credible intervals, runtime, and pros/cons.
+
+6. **[`paper_model.ipynb`](notebooks/paper_model.ipynb)** — *Paper Reproduction (`particles`)*  
    Reproduces results from Mao et al. (2016) on S&P 500 returns and nested GA-SV specifications (E-SV, A-ARSV, ARSV, TGA-SV) using the `particles` library and continuous resampling. *(Includes an optional Google Colab Drive cell at the top.)*
