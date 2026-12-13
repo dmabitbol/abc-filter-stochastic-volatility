@@ -6,6 +6,10 @@ Implementation, validation, and parameter estimation for the **TGA-SV** (*Thresh
 
 This repository provides model simulation, an ABC (*Approximate Bayesian Computation*) particle filter with multinomial and continuous (Malik-Pitt) resampling, approximate maximum likelihood estimation, comparisons with alternative estimation methods (Bootstrap Particle Filter MLE and PMMH), and S&P 500 historical data preparation.
 
+## Note for Professor Chopin: 
+
+For the assessment of this project, please focus on notebooks paper_model.ipynb 03_bootstrap_pf_mle.ipynb, 04_pmmh.ipynb, and 05_method_comparison.ipynb in the notebooks/ directory. These constitute our submission. The remaining notebooks are supplementary material.
+
 ---
 
 ## Project Structure
@@ -131,7 +135,8 @@ The `notebooks/` directory walks through model validation, ABC filtering, altern
    Validates the simulated TGA-SV data against the paper's baseline parameters: checks innovation moments ($E[\epsilon_t] \approx 0$, $\mathrm{Var}(\epsilon_t) \approx 1$), volatility clustering (ACF of returns vs. $|y_t|$ and $y_t^2$), latent log-volatility persistence ($\phi$), and the asymmetric TGA response function $f(\epsilon_t)$.
 
 2. **[`02_abc_filter_validation.ipynb`](notebooks/02_abc_filter_validation.ipynb)** — *ABC Filter Validation on Simulated TGA-SV Data*  
-   Evaluates the ABC particle filter on simulated returns $y_{1:T}$ at the true parameter vector $\theta_0$. Inspects Effective Sample Size (ESS), adaptive plug-in bandwidths, log-likelihood increments, recovery of the latent log-volatility $h_t$, and Monte Carlo variability across seeds and particle counts $N$.
+   Evaluates the ABC particle filter on simulated returns $y_{1:T}$ at the true parameter vector $\theta_0$. Inspects Effective Sample Size (ESS), adaptive plug-in bandwidths, log-likelihood increments, recovery of the latent log-volatility $h_t$, and Monte Carlo variability across seeds and particle counts $N$.. **[`paper_model.ipynb`](notebooks/paper_model.ipynb)** — *Paper Reproduction (`particles`)*  
+
 
 3. **[`03_bootstrap_pf_mle.ipynb`](notebooks/03_bootstrap_pf_mle.ipynb)** — *Bootstrap Particle Filter + Maximum Likelihood*  
    Implements an alternative frequentist estimator using a standard bootstrap particle filter. Walks through the filtering steps, compares resampling schemes (multinomial, systematic, and continuous Malik-Pitt), analyzes log-likelihood noise vs. $N$, computes MLE fits with standard errors, and runs a Monte Carlo study across multiple datasets.
