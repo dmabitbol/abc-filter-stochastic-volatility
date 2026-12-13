@@ -6,10 +6,6 @@ Implementation, validation, and parameter estimation for the **TGA-SV** (*Thresh
 
 This repository provides model simulation, an ABC (*Approximate Bayesian Computation*) particle filter with multinomial and continuous (Malik-Pitt) resampling, approximate maximum likelihood estimation, comparisons with alternative estimation methods (Bootstrap Particle Filter MLE and PMMH), and S&P 500 historical data preparation.
 
-## Note for Professor Chopin: 
-
-For the assessment of this project, please focus on notebooks paper_model.ipynb 03_bootstrap_pf_mle.ipynb, 04_pmmh.ipynb, and 05_method_comparison.ipynb in the notebooks/ directory. These constitute our submission. The remaining notebooks are supplementary material.
-
 ---
 
 ## Project Structure
